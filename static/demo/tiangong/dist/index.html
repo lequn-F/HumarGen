@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add('embedded');
+    if (location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('status').textContent = 'Serve this folder over HTTP to load the robot and policy.';
+      }, {once: true});
+    }
+  </script>
+  <style>.embedded .project-link{display:none}@media (width>=721px){.embedded main{height:100dvh;min-height:0}.embedded header{padding:.7rem 1rem}.embedded .layout,.embedded #viewport{min-height:0}.embedded aside{min-height:0;overflow-y:auto}}@media (width<=720px){.embedded body{min-width:0}.embedded aside{display:flex}.embedded #viewport{height:58dvh;min-height:290px}}</style>
+  <title>HumarGen · Interactive Tiangong demo</title>
+  <script type="module" crossorigin src="./assets/index-LiUriHoQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BEsooUaB.css">
+</head>
+<body>
+  <main data-state="loading">
+    <header>
+      <div><a id="back" href="../../../../index.html" target="_top">← HumarGen</a><h1>HumarGen · Tiangong dual-arm control</h1><small id="execution-note">MuJoCo simulation · ideal joint-position control · policy runs in the browser · not hardware</small></div>
+      <div class="header-actions"><span id="status" role="status">Loading robot and policy…</span><button id="reset" disabled>Reset</button></div>
+    </header>
+    <div class="layout">
+      <section id="viewport" aria-label="Interactive robot viewport">
+        <div class="key"><span><i class="target"></i> Accepted fist target</span><span><i class="actual"></i> Solved fist tip</span><span id="reference-key" hidden><i class="reference"></i> Reference arms</span></div>
+        <span id="preparing" hidden>Computing both trajectories from the original start…</span>
+        <p class="hint manual-hint">Drag to translate with orientation held, or rotate about the fist. The handle stops where the wrist pose leaves the range covered by the training motions or becomes unreachable.</p>
+        <p class="hint comparison-hint">Blue ghost is the retargeted reference. The solid arms show the selected solver’s joint angles for the same wrist commands.</p>
+      </section>
+      <aside>
+        <fieldset id="solver-controls"><legend>Arm solver</legend><div class="segments">
+          <button type="button" data-solver="humargen" aria-pressed="true">HumarGen</button>
+          <button type="button" data-solver="dls" aria-pressed="false">Warm-start DLS</button>
+        </div><p>HumarGen and damped least-squares IK (DLS) use the same start and wrist targets. Each uses its own previous outputs. Pause to switch solvers at the same frame.</p>
+        <output id="solver-gap"></output></fieldset>
+        <fieldset class="reference-picker"><legend>Long motion comparisons</legend>
+          <p id="reference-provenance"></p>
+          <div id="reference-clips" class="examples"></div>
+          <details id="tracking-examples"><summary>Other wrist-tracking examples</summary><div id="tracking-clips" class="examples"></div></details>
+          <div id="reference-controls" hidden>
+            <p id="reference-source"></p>
+            <p><output id="reference-progress"></output></p>
+            <p id="elbow-difference"></p>
+            <p id="upper-arm-angle"></p>
+            <p id="comparison-kind"></p>
+            <p id="highlight-range"></p>
+            <table id="late-summary"><caption>Final 15 seconds</caption><thead><tr><th>Measure</th><th>HumarGen</th><th>DLS</th></tr></thead><tbody><tr><th>Median elbow error</th><td></td><td></td></tr><tr><th>Both wrists on target</th><td></td><td></td></tr></tbody></table>
+            <div class="segments">
+              <button id="reference-replay" type="button">Replay from start</button>
+              <button id="reference-pause" type="button">Pause</button>
+              <button id="reference-late" type="button">Jump to late posture</button>
+              <button id="reference-exit" type="button">Exit comparison</button>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset id="manual-controls" aria-label="Manual controls">
+        <fieldset><legend>End effector</legend><div class="segments">
+          <button data-arm="0" aria-pressed="true"><i class="left"></i> Left</button>
+          <button data-arm="1" aria-pressed="false"><i class="right"></i> Right</button>
+        </div></fieldset>
+        <fieldset><legend>Drag tool</legend><div class="segments">
+          <button data-tool="translate" aria-pressed="true">Translate</button>
+          <button data-tool="rotate" aria-pressed="false">Rotate</button>
+        </div></fieldset>
+        <fieldset><legend>Motion examples</legend><div class="examples">
+          <button data-motion="line">Straight line</button><button data-motion="arc">Arc</button>
+          <button data-motion="wrist">Wrist rotation</button><button data-motion="dual">Both arms</button>
+        </div><button id="hold">Hold targets</button></fieldset>
+        <fieldset><legend>Inspect posture</legend><div class="segments">
+          <button type="button" id="save-pose" disabled>Save pose</button>
+        </div></fieldset>
+        <details><summary>Set exact 6D target</summary>
+          <form id="pose"><p>Fist tip · pelvis frame · XYZ Euler angles</p>
+            <div class="fields">
+              <label>X (m)<input name="x" type="number" step="any" min="-1.5" max="1.5" required></label>
+              <label>Y (m)<input name="y" type="number" step="any" min="-1.5" max="1.5" required></label>
+              <label>Z (m)<input name="z" type="number" step="any" min="-1.5" max="1.5" required></label>
+              <label>Roll (°)<input name="roll" type="number" step="any" required></label>
+              <label>Pitch (°)<input name="pitch" type="number" step="any" required></label>
+              <label>Yaw (°)<input name="yaw" type="number" step="any" required></label>
+            </div><button type="submit">Apply pose</button>
+          </form>
+        </details>
+        </fieldset>
+        <section class="readout" aria-label="Live measurement">
+          <h2 title="Solved fist tip relative to the command used for this prediction">Fist tip error (FK)</h2>
+          <p>Distance and angle between the commanded fist pose and the pose computed from the displayed joint angles.</p>
+          <table><thead><tr><th>Arm</th><th>Position</th><th>Orientation</th></tr></thead><tbody>
+            <tr><th>Left</th><td id="pos-error0">—</td><td id="rot-error0">—</td></tr>
+            <tr><th>Right</th><td id="pos-error1">—</td><td id="rot-error1">—</td></tr>
+          </tbody></table>
+          <p id="target-state" aria-live="polite"></p><p id="contacts">Arm–body 0 · Arm–arm 0</p><p id="timing">50 Hz command</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

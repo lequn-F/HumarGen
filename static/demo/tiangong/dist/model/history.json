@@ -1,0 +1,21 @@
+{
+  "model": "humargen.onnx",
+  "onnx_sha256": "12aeed633974e0c866f235831dc459480074dce3a0138d547fb55708806dfd65",
+  "source_sha256": "1272c0207e74f56879f8d019276ceb5d3e4a3c287b4fc1071573473253c2f374",
+  "training_index_sha256": "ff7a4b529441b6078da27157ebc2098db5e314005036ac4981f9ca5012d321e0",
+  "history_lags": [
+    50,
+    45,
+    40,
+    35,
+    30,
+    25,
+    20,
+    15,
+    10,
+    5,
+    1
+  ],
+  "control_hz": 50,
+  "parity_max_rad": 1.1771917343139648e-06
+}

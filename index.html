@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HumarGen uses recent arm motion to track wrist commands on Tiangong. Compare its elbow postures with numerical inverse kinematics in simulation and on hardware.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./static/paper/site.css">
+  <title>HumarGen</title>
+</head>
+<body>
+  <main id="top">
+    <section class="letter-cover" aria-labelledby="cover-title">
+      <video id="letter-film" muted playsinline loop preload="metadata" poster="./static/paper/lettering-poster.png" aria-label="Tiangong traces the eight letters of HUMARGEN on hardware">
+        <source src="./static/paper/lettering-cover.mp4" type="video/mp4">
+      </video>
+      <div class="letter-title">
+        <h1 id="cover-title">HumarGen</h1>
+        <p id="paper-title">Human-Like Arm Posture Generation for Long-Horizon Wrist Tracking in Humanoids</p>
+        <p class="cover-lede">Tiangong follows wrist commands using its recent arm motion to choose the elbow posture.</p>
+      </div>
+      <div class="letter-controls">
+        <button id="letter-play" type="button" aria-controls="letter-film">Play video</button>
+        <a href="#interactive-demo">Explore the project <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="section demo-section" id="interactive-demo" aria-labelledby="demo-title">
+      <div class="container" id="paper"><div class="section-heading"><p class="section-kicker">Interactive demo</p><h2 id="demo-title">Compare arm postures</h2><p>HumarGen runs in the browser. Replay three LaFAN1 recordings and pause at any frame to compare it with warm-start DLS, or drag either wrist and watch both solvers respond.</p>
+        <a class="button" id="open-demo" href="./static/demo/tiangong/dist/index.html">Open standalone demo ↗</a></div>
+        <figure class="media-frame"><iframe id="robot-demo" title="Interactive HumarGen demo on Tiangong" loading="lazy" allowfullscreen></iframe><figcaption>HumarGen (ONNX) and warm-start DLS on Tiangong in MuJoCo with ideal joint-position control. Wrist targets are limited to the range covered by the training motions.</figcaption></figure>
+      </div>
+    </section>
+    <section class="section abstract-band" id="abstract" aria-labelledby="abstract-title"><div class="container narrow"><h2 id="abstract-title">Abstract</h2>
+      <p>A humanoid arm can reach the same wrist pose with different elbow postures. Over a continuous stream of wrist commands, each choice changes which configurations the arm can reach next. HumarGen uses the past second of joint and wrist motion to propose a whole-arm posture. It corrects the wrist error and compares that solution with a second candidate computed from the previous joint command.</p>
+      <p>On 77 unseen LaFAN1 recordings, HumarGen tracks both wrists within 1 mm and 0.2&deg; on 93.14% of 827,637 commands, compared with 79.70% for the strongest numerical baseline, a midpoint damped least-squares (DLS) pair. Training on the tracker&rsquo;s own histories reduces the mean distance to the demonstrated elbow from 50.23 to 33.08 mm across three seeds at the same update budget. In three paired trials on Tiangong, the mean elbow distance on commands tracked by both solvers was 28.40 mm for HumarGen and 67.21 mm for warm-start DLS.</p>
+    </div></section>
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="container"><div class="section-heading"><p class="section-kicker">Method</p><h2 id="method-title">From wrist command to arm posture</h2></div>
+        <figure class="media-frame method-figure"><a href="./static/paper/humargen-history-overview.png"><img loading="lazy" src="./static/paper/humargen-history-overview.png" alt="HumarGen predicts a posture from arm and wrist history, then corrects the wrist error using forward kinematics."></a></figure>
+        <div class="method-steps"><div><h3>Learn from human motion</h3><p>We use SOMA-retargeted BONES-SEED arm motion, remap the G1-format joint channels to Tiangong and compute the demonstration wrists with Tiangong kinematics. During training, the tracker follows wrist commands from its own joint states. At each step, its label is the demonstrated posture closest to its own output among those with compatible wrist poses.</p></div>
+          <div><h3>Predict the arm posture</h3><p>Every 20 ms, the predictor reads 11 samples of joint angles and wrist poses from the past second. Given the current wrist target, it proposes seven joint angles for each arm.</p></div>
+          <div><h3>Correct the wrist pose</h3><p>The tracker corrects the proposed posture using forward kinematics. For each arm it checks that candidate against a second solution from the previous command. The chosen and refined posture enters the history for the next step.</p></div></div>
+      </div>
+    </section>
+    <section class="section results-section" id="videos" aria-labelledby="videos-title"><div class="container">
+      <div class="section-heading"><p class="section-kicker">Real-world demonstrations</p><h2 id="videos-title">Wrist tracking on Tiangong</h2></div>
+      <article class="result-group" id="paired-reach" aria-labelledby="reach-title">
+        <div class="group-heading"><h3 id="reach-title">Same wrist targets, different elbow postures</h3><p>Tiangong repeats a left-hand reach from LaFAN1. Watch the robot&rsquo;s left elbow on the right side of each view. It rises higher and farther outward with warm-start DLS.</p></div>
+        <figure class="media-frame paired-reach"><video id="reach-film" controls muted playsinline preload="none" poster="./static/videos/paired-left-reach.jpg" aria-label="Same left-hand reach on Tiangong, with HumarGen on the left and warm-start DLS on the right"><source src="./static/videos/paired-left-reach.mp4" type="video/mp4"></video>
+          <figcaption>First trial pair, shown at recorded speed. Both runs use the same wrist targets and starting posture.</figcaption></figure>
+        <details class="reach-data"><summary>Measurements across all three trial pairs</summary>
+          <p>Each method received 3,936 bilateral commands. Both wrists had to be within 1 mm and 0.2&deg; of their targets. Elbow distance is measured from the robot&rsquo;s elbow to the synchronized retargeted elbow using forward kinematics of the joint encoder readings.</p>
+          <table><thead><tr><th scope="col">Measurement</th><th scope="col">HumarGen</th><th scope="col">Warm-start DLS</th></tr></thead><tbody>
+            <tr><th scope="row">Mean elbow distance on 2,852 jointly passed commands &darr;</th><td>28.40 mm</td><td>67.21 mm</td></tr>
+            <tr><th scope="row">Both wrists within tolerance, encoder feedback &uarr;</th><td>80.69%</td><td>83.38%</td></tr>
+            <tr><th scope="row">Both wrists within tolerance, transmitted setpoints &uarr;</th><td>100%</td><td>100%</td></tr>
+          </tbody></table>
+          <p>The reach was selected in simulation for a visible elbow difference. Across the 77-recording replay sampled at 5 Hz, HumarGen was over 100 mm closer to the demonstrated elbow in 16.50% of arm observations where both methods tracked both wrists.</p>
+        </details>
+      </article>
+      <article class="result-group" aria-labelledby="teleop-title"><div class="group-heading"><h3 id="teleop-title">Live bilateral teleoperation</h3><p>The operator moves two leader arms. Forward kinematics converts their joint angles to wrist targets, and HumarGen generates Tiangong’s arm postures.</p></div>
+        <figure class="media-frame teleop"><video id="teleop-film" controls muted playsinline loop preload="none" poster="./static/videos/leader-arms.jpg" aria-label="Live bilateral teleoperation on Tiangong"><source src="./static/videos/leader-arms.mp4" type="video/mp4"></video>
+        <figcaption class="teleop-caption"><span>Leader-arm control at recorded speed</span><span class="clip-selector" role="group" aria-label="Teleoperation playback"><button type="button" data-session="leader-arms" aria-controls="teleop-film" aria-pressed="true">Highlights · 55 s</button><button type="button" data-session="leader-arms-full" aria-controls="teleop-film" aria-pressed="false">Full recording · 4 min</button></span></figcaption></figure>
+      </article>
+      <article class="result-group" aria-labelledby="replays-title"><div class="group-heading"><h3 id="replays-title">From human motion to hardware</h3><p>Each video synchronizes the human motion, the retargeted reference, the MuJoCo replay and the physical robot for the same wrist trajectory.</p></div>
+        <div class="clip-selector" aria-label="Choose a motion" role="group">
+          <button type="button" aria-controls="replay-film" aria-pressed="true" data-film="high-reach">High reach</button>
+          <button type="button" aria-controls="replay-film" aria-pressed="false" data-film="lateral-reach">Lateral reach</button>
+          <button type="button" aria-controls="replay-film" aria-pressed="false" data-film="bent-elbows">Bent elbows</button>
+          <button type="button" aria-controls="replay-film" aria-pressed="false" data-film="hands-up">Both hands up</button>
+        </div>
+        <video id="replay-film" controls muted loop playsinline preload="none" poster="./static/videos/high-reach.jpg" aria-label="High reach. Human motion, retargeted reference, MuJoCo and physical robot.">
+          <source src="./static/videos/high-reach-grid.mp4" media="(max-width: 650px)" type="video/mp4">
+          <source src="./static/videos/high-reach.mp4" type="video/mp4">
+        </video>
+
+      </article>
+      <article class="result-group" id="gallery" aria-labelledby="gallery-title"><div class="group-heading"><h3 id="gallery-title">Hardware motion library</h3><p>Explore 44 LaFAN1 motion excerpts on Tiangong. Each clip plays at recorded speed and links the robot’s movement to its source motion.</p></div>
+        <div class="screening-room"><figure class="media-frame featured-clip"><video id="gallery-film" controls muted playsinline preload="none" poster="./static/videos/hardware/h11.jpg" aria-label="High reach on Tiangong" src="./static/videos/hardware/h11.mp4"></video><figcaption aria-live="polite"><strong id="clip-title">High reach</strong><span id="clip-source"></span></figcaption></figure>
+        <div id="clip-list" role="group" aria-label="Choose a hardware motion"></div></div>
+      </article>
+    </div></section>
+  </main><footer><div class="container"><span>HumarGen · Tiangong dual-arm research · Motion data: <a href="https://github.com/ubisoft/ubisoft-laforge-animation-dataset">LaFAN1</a> (Ubisoft La Forge)</span><a href="#top">Back to top ↑</a></div></footer>
+    <script src="./static/videos/hardware/clips.js"></script>
+    <script src="./static/paper/project.js" defer></script>
+  <script>
+    const film = document.getElementById('letter-film');
+    const button = document.getElementById('letter-play');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function labelPlayback() {
+      button.textContent = film.paused ? 'Play video' : 'Pause video';
+    }
+    function playFilm() {
+      film.play().catch(labelPlayback);
+    }
+    film.addEventListener('play', labelPlayback);
+    film.addEventListener('pause', labelPlayback);
+    button.addEventListener('click', () => film.paused ? playFilm() : film.pause());
+    motion.addEventListener('change', () => { if (motion.matches) film.pause(); });
+    if (!motion.matches) playFilm();
+
+    const replay = document.getElementById('replay-film');
+    const clipButtons = Array.from(document.querySelectorAll('[data-film]'));
+    const narrow = window.matchMedia('(max-width: 650px)');
+    let selectedClip = clipButtons[0];
+    function showReplay(button, playOnOpen = false) {
+      selectedClip = button;
+      const name = button.dataset.film + (narrow.matches ? '-grid' : '');
+      replay.poster = `./static/videos/${name}.jpg`;
+      replay.src = `./static/videos/${name}.mp4`;
+      replay.setAttribute('aria-label', `${button.textContent}. Human motion, retargeted reference, MuJoCo and physical robot.`);
+      clipButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      if (playOnOpen) replay.play().catch(() => {});
+    }
+    clipButtons.forEach(button => button.addEventListener('click', () => showReplay(button, true)));
+    narrow.addEventListener('change', () => showReplay(selectedClip, !replay.paused));
+    if (narrow.matches) replay.poster = './static/videos/high-reach-grid.jpg';
+    document.querySelectorAll('video').forEach(active => active.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach(other => { if (other !== active) other.pause(); });
+    }));
+  </script>
+</body></html>

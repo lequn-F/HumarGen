@@ -1,0 +1,171 @@
+{
+  "joints": [
+    "shoulder_pitch_l_joint",
+    "shoulder_roll_l_joint",
+    "shoulder_yaw_l_joint",
+    "elbow_pitch_l_joint",
+    "elbow_yaw_l_joint",
+    "wrist_pitch_l_joint",
+    "wrist_roll_l_joint",
+    "shoulder_pitch_r_joint",
+    "shoulder_roll_r_joint",
+    "shoulder_yaw_r_joint",
+    "elbow_pitch_r_joint",
+    "elbow_yaw_r_joint",
+    "wrist_pitch_r_joint",
+    "wrist_roll_r_joint"
+  ],
+  "tcp": [
+    "left_tcp_link",
+    "right_tcp_link"
+  ],
+  "fistTips": [
+    "left_fist_tip",
+    "right_fist_tip"
+  ],
+  "drive": {
+    "shoulder_pitch_l_joint": {
+      "kp": 100.0,
+      "kd": 7.4,
+      "effort": 90,
+      "rest": 0.2
+    },
+    "shoulder_roll_l_joint": {
+      "kp": 100.0,
+      "kd": 7.4,
+      "effort": 90,
+      "rest": 0.1
+    },
+    "shoulder_yaw_l_joint": {
+      "kp": 90.0,
+      "kd": 5.9,
+      "effort": 50,
+      "rest": 0.0
+    },
+    "elbow_pitch_l_joint": {
+      "kp": 90.0,
+      "kd": 5.9,
+      "effort": 50,
+      "rest": -0.5
+    },
+    "elbow_yaw_l_joint": {
+      "kp": 50.0,
+      "kd": 5.0,
+      "effort": 25,
+      "rest": 0.0
+    },
+    "wrist_pitch_l_joint": {
+      "kp": 20.0,
+      "kd": 1.4,
+      "effort": 25,
+      "rest": 0.0
+    },
+    "wrist_roll_l_joint": {
+      "kp": 20.0,
+      "kd": 2.0,
+      "effort": 25,
+      "rest": 0.0
+    },
+    "shoulder_pitch_r_joint": {
+      "kp": 100.0,
+      "kd": 7.4,
+      "effort": 90,
+      "rest": 0.2
+    },
+    "shoulder_roll_r_joint": {
+      "kp": 100.0,
+      "kd": 7.4,
+      "effort": 90,
+      "rest": -0.1
+    },
+    "shoulder_yaw_r_joint": {
+      "kp": 90.0,
+      "kd": 5.9,
+      "effort": 50,
+      "rest": 0.0
+    },
+    "elbow_pitch_r_joint": {
+      "kp": 90.0,
+      "kd": 5.9,
+      "effort": 50,
+      "rest": -0.5
+    },
+    "elbow_yaw_r_joint": {
+      "kp": 50.0,
+      "kd": 5.0,
+      "effort": 25,
+      "rest": 0.0
+    },
+    "wrist_pitch_r_joint": {
+      "kp": 20.0,
+      "kd": 1.4,
+      "effort": 25,
+      "rest": 0.0
+    },
+    "wrist_roll_r_joint": {
+      "kp": 20.0,
+      "kd": 2.0,
+      "effort": 25,
+      "rest": 0.0
+    }
+  },
+  "meshFiles": [
+    "pelvis.stl",
+    "hip_pitch_l_link.stl",
+    "hip_roll_l_link.stl",
+    "hip_yaw_l_link.stl",
+    "knee_pitch_l_link.stl",
+    "ankle_pitch_l_link.stl",
+    "ankle_roll_l_link.stl",
+    "hip_pitch_r_link.stl",
+    "hip_roll_r_link.stl",
+    "hip_yaw_r_link.stl",
+    "knee_pitch_r_link.stl",
+    "ankle_pitch_r_link.stl",
+    "ankle_roll_r_link.stl",
+    "waist_yaw_link.stl",
+    "waist_roll_link.stl",
+    "waist_pitch_link.stl",
+    "head_yaw_link.stl",
+    "head_pitch_link.stl",
+    "camera_head_link.stl",
+    "radar_head_link.stl",
+    "imu_head_link.stl",
+    "shoulder_pitch_l_link.stl",
+    "shoulder_roll_l_link.stl",
+    "shoulder_yaw_l_link.stl",
+    "elbow_pitch_l_link.stl",
+    "elbow_yaw_l_link.stl",
+    "wrist_pitch_l_link.stl",
+    "wrist_roll_l_link.stl",
+    "left_tcp_link.stl",
+    "shoulder_pitch_r_link.stl",
+    "shoulder_roll_r_link.stl",
+    "shoulder_yaw_r_link.stl",
+    "elbow_pitch_r_link.stl",
+    "elbow_yaw_r_link.stl",
+    "wrist_pitch_r_link.stl",
+    "wrist_roll_r_link.stl",
+    "right_tcp_link.stl",
+    "camera_body_front_link.stl",
+    "imu_waist_link.stl"
+  ],
+  "armBody": {
+    "shoulder_pitch_l_link": 1,
+    "shoulder_roll_l_link": 1,
+    "shoulder_yaw_l_link": 1,
+    "elbow_pitch_l_link": 1,
+    "elbow_yaw_l_link": 1,
+    "wrist_pitch_l_link": 1,
+    "wrist_roll_l_link": 1,
+    "shoulder_pitch_r_link": 2,
+    "shoulder_roll_r_link": 2,
+    "shoulder_yaw_r_link": 2,
+    "elbow_pitch_r_link": 2,
+    "elbow_yaw_r_link": 2,
+    "wrist_pitch_r_link": 2,
+    "wrist_roll_r_link": 2,
+    "left_tcp_link": 1,
+    "right_tcp_link": 2
+  }
+}

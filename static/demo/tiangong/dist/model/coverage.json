@@ -1,0 +1,9 @@
+{
+ "model": "coverage.onnx",
+ "input": "arm sign (+1 left, -1 right), 3 * TCP position (pelvis frame, m), rotation matrix columns 1 and 2",
+ "threshold": 0.94,
+ "radius_m": 0.04,
+ "radius_deg": 20,
+ "validation_false_accept": 0.0097,
+ "validation_recall": 0.8449
+}
