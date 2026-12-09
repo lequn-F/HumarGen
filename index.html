@@ -27,7 +27,7 @@
     <section class="section demo-section" id="interactive-demo" aria-labelledby="demo-title">
       <div class="container" id="paper"><div class="section-heading"><p class="section-kicker">Interactive demo</p><h2 id="demo-title">Compare arm postures</h2><p>HumarGen runs in the browser. Replay three LaFAN1 recordings and pause at any frame to compare it with warm-start DLS, or drag either wrist and watch both solvers respond.</p>
         <a class="button" id="open-demo" href="./static/demo/tiangong/dist/index.html">Open standalone demo ↗</a></div>
-        <figure class="media-frame"><iframe id="robot-demo" title="Interactive HumarGen demo on Tiangong" loading="lazy" allowfullscreen></iframe><figcaption>HumarGen (ONNX) and warm-start DLS on Tiangong in MuJoCo with ideal joint-position control. Wrist targets are limited to the range covered by the training motions.</figcaption></figure>
+        <figure class="media-frame"><iframe id="robot-demo" title="Interactive HumarGen demo on Tiangong" loading="lazy" allowfullscreen></iframe><figcaption>HumarGen (ONNX) and warm-start DLS on Tiangong in MuJoCo with ideal joint-position control. Both solvers receive the same manual wrist targets. Dragging keeps the wrist orientation fixed and stops at the reachable boundary along the path.</figcaption></figure>
       </div>
     </section>
     <section class="section abstract-band" id="abstract" aria-labelledby="abstract-title"><div class="container narrow"><h2 id="abstract-title">Abstract</h2>
